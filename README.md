@@ -1,19 +1,13 @@
 # LingChat 默认游戏数据
 
-本仓库是 [LingChat](https://github.com/Stellar-Moon-Team/LingChat) 引擎的**默认游戏数据**：随安装包分发的内置角色、剧本、背景与环境音。引擎在构建安装包时会把这里的内容拉取并打包，供新用户首次启动时播种到本地数据目录。
-
-它与引擎代码分仓维护，原因是**二者适用不同许可证**：
-
-| 内容 | 许可证 |
-| --- | --- |
-| 本仓库的素材（角色立绘、剧本、图片、音频等） | CC BY-NC-SA 4.0 |
-| LingChat 引擎源代码（另一个仓库） | AGPL-3.0 |
+本仓库是 [LingChat](https://github.com/Stellar-Moon-Team/LingChat) 引擎的**默认游戏数据**：随安装包分发的内置角色、剧本、背景与环境音。
 
 ## 目录结构
 
 ```
 characters/   内置角色（立绘 avatar/、设定 settings.yml、关系 relations.yml）
-scripts/      内置剧本（按角色组织：story_config.yaml、Chapters/、Assets/）
+scripts/    
+  内置剧本（按角色组织：story_config.yaml、Chapters/、Assets/）
 backgrounds/  通用背景图
 ambients/     环境音效
 ```
@@ -36,17 +30,12 @@ ambients/     环境音效
 
 本仓库的二进制资源（图片、音频）通过 **Git LFS** 存储。直接 `git clone` 只会拿到指针文件，需要安装 git-lfs 才能获取真实内容：
 
+请优先使用镜像地址，与主仓基本上无差异（中国大陆访问更快）：
+
 ```bash
-git lfs install
-git clone https://github.com/Stellar-Moon-Team/LingChat-data.git
-# 若已克隆出指针，补拉真实文件：
-git lfs pull
-```
+git clone https://www.modelscope.cn/datasets/lingchat-research-studio/LingChat-data-mirror
+# 若已克隆出指针，补拉真实文件：                                                       git lfs pull                                                                           ```
 
-镜像地址（中国大陆访问更快）：
+需要提交 pr 时在 remote 添加 github 主仓地址即可
 
-```
-https://www.modelscope.cn/datasets/lingchat-research-studio/LingChat-data-mirror
-```
-
-引擎侧的 `scripts/prepare-game-data.mjs` 会优先从镜像、回退从 GitHub 自动拉取本仓库到 `data/game_data`，开发者无需手动执行上述步骤。
+> 注：引擎侧的 `scripts/prepare-game-data.mjs` 会优先从镜像、回退从 GitHub 自动拉取本仓库到 `data/game_data`，开发者无需手动执行上述步骤。
